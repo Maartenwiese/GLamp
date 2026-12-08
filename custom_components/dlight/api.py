@@ -15,7 +15,6 @@ from .const import (
     COMMAND_EXECUTE,
     COMMAND_QUERY_DEVICE_INFO,
     COMMAND_QUERY_DEVICE_STATES,
-    COMMAND_SSID_CONNECT,
     DEFAULT_TCP_PORT,
     DEFAULT_TIMEOUT,
     DEFAULT_UDP_DISCOVERY_PORT,
@@ -218,10 +217,3 @@ class DLightClient:
     async def set_color_temperature(self, kelvin: int) -> dict[str, Any]:
         """Set color temperature in Kelvin (2600-6000, 100K steps)."""
         return await self.execute([{"color": {"temperature": clamp_color_temp(kelvin)}}])
-
-    async def ssid_connect(self, ssid: str, password: str) -> dict[str, Any]:
-        """Provision Wi-Fi credentials on the lamp."""
-        return await self._send_command(
-            COMMAND_SSID_CONNECT,
-            extra_fields={"ssid": ssid, "password": password},
-        )
