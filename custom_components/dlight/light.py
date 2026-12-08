@@ -37,6 +37,7 @@ class DLightEntity(CoordinatorEntity[DLightCoordinator], LightEntity):
 
     _attr_has_entity_name = True
     _attr_name = None
+    _attr_icon = "mdi:lamp"
     _attr_supported_color_modes = {ColorMode.COLOR_TEMP}
     _attr_color_mode = ColorMode.COLOR_TEMP
     _attr_min_color_temp_kelvin = MIN_COLOR_TEMP_KELVIN
